@@ -51,6 +51,17 @@ CORS_ALLOWED_ORIGINS = [
     'https://happy-youth-production-5a03a502.up.railway.app',
 ]
 
+# CSRF trusted origins (Django Admin and React)
+CSRF_TRUSTED_ORIGINS = [
+    'http://localhost:5173',
+    'http://127.0.0.1:8000',
+    'https://happy-youth-production-5a03a502.up.railway.app',
+    'https://full-stack-personal-expense-tracker-using-react-production.up.railway.app',
+]
+
+# Railway HTTPS proxy configuration
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
 # URLs
 ROOT_URLCONF = 'config.urls'
 
