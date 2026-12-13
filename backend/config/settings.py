@@ -6,12 +6,19 @@ from datetime import timedelta
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security settings
-SECRET_KEY = 'wb818^pd4u5zx(f(k@h!x3@$50_@%92^(sh!6q%a-xek!$6fmv'
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'wb818^pd4u5zx(f(k@h!x3@$50_@%92^(sh!6q%a-xek!$6fmv'
+)
 
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'backend']
-
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    'backend',
+    '.railway.app',
+]
 
 # Installed applications
 INSTALLED_APPS = [
@@ -26,7 +33,6 @@ INSTALLED_APPS = [
     'expenses',
 ]
 
-
 # Middleware
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -39,16 +45,13 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-
 # React frontend connection
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
 ]
 
-
 # URLs
 ROOT_URLCONF = 'config.urls'
-
 
 # Templates
 TEMPLATES = [
@@ -67,9 +70,7 @@ TEMPLATES = [
     },
 ]
 
-
 WSGI_APPLICATION = 'config.wsgi.application'
-
 
 # MySQL database
 DATABASES = {
@@ -85,7 +86,6 @@ DATABASES = {
         },
     }
 }
-
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
@@ -103,21 +103,17 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
 # Internationalization
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'Asia/Kolkata'
 USE_I18N = True
 USE_TZ = True
 
-
 # Static files
 STATIC_URL = 'static/'
 
-
 # Email
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-
 
 # Django REST Framework
 REST_FRAMEWORK = {
@@ -126,12 +122,10 @@ REST_FRAMEWORK = {
     ],
 }
 
-
 # JWT configuration
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
 }
-
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
