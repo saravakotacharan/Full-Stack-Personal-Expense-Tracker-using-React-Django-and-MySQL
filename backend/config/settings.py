@@ -48,6 +48,7 @@ MIDDLEWARE = [
 # React frontend connection
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
+    'https://happy-youth-production-5a03a502.up.railway.app',
 ]
 
 # URLs
