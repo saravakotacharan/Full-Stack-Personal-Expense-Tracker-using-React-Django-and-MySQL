@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Security settings
 SECRET_KEY = os.environ.get(
     'SECRET_KEY',
-    'wb818^pd4u5zx(f(k@h!x3@$50_@%92^(sh!6q%a-xek!$6fmv'
+    'django-insecure-local-development-only-change-this'
 )
 
 DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
@@ -46,10 +46,11 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# React frontend connection
+# React frontend connection - CORS
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',
     'https://happy-youth-production-5a03a502.up.railway.app',
+    'https://my-expense-tracker.up.railway.app',
 ]
 
 # CSRF trusted origins
@@ -57,6 +58,7 @@ CSRF_TRUSTED_ORIGINS = [
     'http://localhost:5173',
     'http://127.0.0.1:8000',
     'https://happy-youth-production-5a03a502.up.railway.app',
+    'https://my-expense-tracker.up.railway.app',
     'https://full-stack-personal-expense-tracker-using-react-production.up.railway.app',
 ]
 
@@ -91,7 +93,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': os.environ.get('DB_NAME', 'expense_tracker'),
         'USER': os.environ.get('DB_USER', 'root'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', 'Expense@12345'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
         'HOST': os.environ.get('DB_HOST', 'localhost'),
         'PORT': os.environ.get('DB_PORT', '3306'),
         'OPTIONS': {
