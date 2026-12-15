@@ -1,8 +1,13 @@
 
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD
+    ? 'https://full-stack-personal-expense-tracker-using-react-production.up.railway.app/api/'
+    : 'http://127.0.0.1:8000/api/');
+
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api/',
+  baseURL: API_URL,
 });
 
 API.interceptors.request.use(
