@@ -1,47 +1,60 @@
 # 💰 Personal Expense Tracker
 
-A full-stack web application built to manage personal income and expenses. Users can register, log in securely, track transactions, view financial summaries, and manage their personal finances.
+A full-stack web application built to help users manage their personal finances. Users can register, log in securely, track income and expenses, view financial summaries, and manage their transactions.
 
 ## 🌐 Live Application
 
-| Component | URL |
+| Component | Link |
 |---|---|
-| Frontend | [Personal Expense Tracker](https://my-expense-tracker.up.railway.app/) |
-| Backend API | [Django Backend](https://full-stack-personal-expense-tracker-using-react-production.up.railway.app/) |
-| Django Admin | [Admin Panel](https://full-stack-personal-expense-tracker-using-react-production.up.railway.app/admin/) |
+| **Frontend Application** | [Personal Expense Tracker](https://my-expense-tracker.up.railway.app/) |
+| **Backend API** | [Django REST API](https://full-stack-personal-expense-tracker-using-react-production.up.railway.app/api/) |
+| **Django Admin Panel** | [Admin Dashboard](https://full-stack-personal-expense-tracker-using-react-production.up.railway.app/admin/) |
 
-## 📌 GitHub Repository
+> The frontend is the application users interact with. The backend provides the APIs used by the frontend to manage data and authentication.
 
-[Full-Stack Personal Expense Tracker using React, Django and MySQL](https://github.com/saravakotacharan/Full-Stack-Personal-Expense-Tracker-using-React-Django-and-MySQL)
+## 📸 Application Preview
+
+Visit the [Live Application](https://my-expense-tracker.up.railway.app/) to explore the deployed project.
 
 ## ✨ Features
 
-- User registration and login
-- JWT-based authentication
-- Forgot password and password reset
-- Dashboard displaying total income, expenses, and available balance
-- Add, edit, and delete transactions
-- View transaction history
-- Search and filter transactions
-- User-specific transaction management
-- MySQL database integration
-- Django Admin panel
+- **User Authentication:** User registration and login.
+- **JWT Authentication:** Secure API access using JSON Web Tokens.
+- **Password Recovery:** Forgot-password and password-reset functionality.
+- **Dashboard:** View total income, total expenses, and available balance.
+- **Transaction Management:** Add, edit, view, and delete transactions.
+- **Transaction History:** View previously recorded transactions.
+- **Search and Filter:** Find transactions easily.
+- **User-Specific Data:** Each user manages their own transactions.
+- **Database Integration:** Store application data using MySQL.
+- **Admin Panel:** Manage users and transactions through Django Admin.
 
 ## 🛠️ Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Frontend | React.js, JavaScript, HTML, CSS |
+| Frontend | React.js, JavaScript, HTML5, CSS3 |
 | Backend | Python, Django, Django REST Framework |
 | Database | MySQL |
-| Authentication | JSON Web Token (JWT) |
+| Authentication | JWT |
 | API Integration | Axios |
 | API Testing | Postman |
-| Testing | Django Test Framework |
+| Backend Testing | Django Test Framework |
 | Version Control | Git, GitHub |
 | Containerization | Docker, Docker Compose |
-| CI | GitHub Actions |
+| Continuous Integration | GitHub Actions |
 | Deployment | Railway |
+
+## 🏗️ Application Architecture
+
+The application follows a frontend-backend architecture.
+
+1. Users interact with the React frontend.
+2. Axios sends HTTP requests to the Django REST API.
+3. Django REST Framework processes requests and handles business logic.
+4. MySQL stores user and transaction information.
+5. The backend sends responses to the frontend in JSON format.
+6. React displays the updated information to users.
 
 ## 📁 Project Structure
 
@@ -56,9 +69,10 @@ personal-expense-tracker/
 │   └── Procfile
 │
 ├── frontend/
-│   ├── src/
 │   ├── public/
-│   └── package.json
+│   ├── src/
+│   ├── package.json
+│   └── Dockerfile
 │
 ├── .github/
 │   └── workflows/
@@ -69,9 +83,11 @@ personal-expense-tracker/
 
 ## ⚙️ Installation and Setup
 
+Follow these steps to run the project locally.
+
 ### Prerequisites
 
-Install the following before running the project:
+Install the following:
 
 - Python 3.13 or compatible version
 - Node.js and npm
@@ -99,7 +115,7 @@ Navigate to the backend directory:
 cd backend
 ```
 
-Create a virtual environment:
+Create a Python virtual environment:
 
 ```bash
 python -m venv venv
@@ -111,7 +127,7 @@ Activate the virtual environment on Windows PowerShell:
 .\venv\Scripts\Activate.ps1
 ```
 
-Install the required dependencies:
+Install the required packages:
 
 ```bash
 pip install -r requirements.txt
@@ -119,21 +135,27 @@ pip install -r requirements.txt
 
 ### 3. Database Configuration
 
-Create a MySQL database named:
+Create a MySQL database:
 
 ```sql
 CREATE DATABASE expense_tracker;
 ```
 
-Configure the database connection and Django environment variables in your backend settings.
+Configure the following backend environment variables with your local MySQL credentials:
 
-Do not commit secret keys or database passwords to GitHub.
+```text
+SECRET_KEY=your_django_secret_key
+DEBUG=True
+DB_NAME=expense_tracker
+DB_USER=your_mysql_username
+DB_PASSWORD=your_mysql_password
+DB_HOST=localhost
+DB_PORT=3306
+```
+
+Do not upload secret keys or database passwords to GitHub.
 
 ### 4. Run Database Migrations
-
-```bash
-python manage.py makemigrations
-```
 
 ```bash
 python manage.py migrate
@@ -147,7 +169,15 @@ python manage.py runserver
 
 Backend URL:
 
+```text
 http://127.0.0.1:8000/
+```
+
+API root:
+
+```text
+http://127.0.0.1:8000/api/
+```
 
 ### 6. Frontend Setup
 
@@ -157,13 +187,13 @@ Open another terminal and navigate to the frontend directory:
 cd frontend
 ```
 
-Install frontend dependencies:
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-Configure the frontend API URL in a `.env` file:
+Create a `.env` file inside the frontend directory:
 
 ```env
 VITE_API_URL=http://127.0.0.1:8000/api/
@@ -177,20 +207,27 @@ npm run dev
 
 Frontend URL:
 
+```text
 http://localhost:5173/
+```
 
 ## 🔗 API Endpoints
 
+The Django REST Framework backend provides the following API endpoints:
+
 | HTTP Method | Endpoint | Purpose |
 |---|---|---|
+| GET | `/api/` | View available API resources |
 | POST | `/api/register/` | Register a new user |
-| POST | `/api/token/` | Login and generate JWT tokens |
-| POST | `/api/token/refresh/` | Refresh access token |
+| POST | `/api/token/` | Login and obtain JWT tokens |
+| POST | `/api/token/refresh/` | Refresh an access token |
 | GET, POST | `/api/transactions/` | View and create transactions |
-| GET, PATCH, DELETE | `/api/transactions/{id}/` | Retrieve, update, and delete a transaction |
+| GET, PUT, PATCH, DELETE | `/api/transactions/{id}/` | Retrieve, update, and delete a transaction |
 | GET | `/api/dashboard/` | Retrieve financial summary |
-| POST | `/api/forgot-password/` | Request password reset |
-| POST | `/api/reset-password/` | Reset password |
+| POST | `/api/forgot-password/` | Request a password reset |
+| POST | `/api/reset-password/` | Reset the password |
+
+**Note:** Protected endpoints require a valid JWT access token.
 
 ## 🧪 Testing
 
@@ -199,6 +236,8 @@ Run backend tests using Django's test framework:
 ```bash
 python manage.py test expenses
 ```
+
+API endpoints can also be tested using Postman.
 
 ## 🐳 Docker Setup
 
@@ -210,7 +249,7 @@ Build and start the application:
 docker compose up --build
 ```
 
-To stop the containers:
+Stop the containers:
 
 ```bash
 docker compose down
@@ -220,21 +259,26 @@ docker compose down
 
 The application is deployed using Railway.
 
-- React frontend deployed on Railway.
-- Django REST Framework backend deployed on Railway.
+- React frontend hosted on Railway.
+- Django REST Framework backend hosted on Railway.
 - MySQL database hosted on Railway.
 - Static files served using WhiteNoise.
 - Environment variables configured through Railway.
 - GitHub repository connected for deployment.
+- GitHub Actions configured for continuous integration.
+
+## 🎯 Project Objective
+
+This project was developed to gain practical experience in full-stack web development, including frontend development, backend API development, database integration, authentication, testing, containerization, version control, and cloud deployment.
 
 ## 👨‍💻 Author
 
 **Saravakota Charan**
 
-- GitHub Profile: [saravakotacharan](https://github.com/saravakotacharan)
-- Project Repository: [Personal Expense Tracker](https://github.com/saravakotacharan/Full-Stack-Personal-Expense-Tracker-using-React-Django-and-MySQL)
-- Live Application: [Personal Expense Tracker](https://my-expense-tracker.up.railway.app/)
+- **GitHub Profile:** [saravakotacharan](https://github.com/saravakotacharan)
+- **Project Repository:** [Personal Expense Tracker](https://github.com/saravakotacharan/Full-Stack-Personal-Expense-Tracker-using-React-Django-and-MySQL)
+- **Live Application:** [Personal Expense Tracker](https://my-expense-tracker.up.railway.app/)
 
 ## 📄 License
 
-This project is created for learning and educational purposes.
+This project was developed for learning and educational purposes.
